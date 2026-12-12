@@ -1,0 +1,431 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>浪愛歸途 PawHome — 智慧領養與中途平台</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    html { scroll-behavior: smooth; }
+    .modal-backdrop { background-color: rgba(15, 23, 42, 0.6); backdrop-filter: blur(4px); }
+  </style>
+</head>
+<body class="bg-amber-50/40 text-stone-800 font-sans antialiased">
+
+  <!-- 導覽列 -->
+  <header class="sticky top-0 z-40 bg-white/90 backdrop-blur border-b border-amber-100">
+    <div class="max-w-6xl mx-auto px-4 h-16 flex items-center justify-between">
+      <a href="#" class="flex items-center gap-2 font-bold text-xl text-amber-700">
+        <span class="text-2xl">🐾</span>
+        <span>浪愛歸途 PawHome</span>
+      </a>
+      <nav class="hidden md:flex items-center gap-6 text-sm font-medium text-stone-600">
+        <a href="#model" class="hover:text-amber-600 transition">領養模式</a>
+        <a href="#matcher" class="hover:text-amber-600 transition">智慧配對</a>
+        <a href="#dogs" class="hover:text-amber-600 transition">待領養毛孩</a>
+        <a href="#stories" class="hover:text-amber-600 transition">幸福見證</a>
+      </nav>
+      <button onclick="openBookingsModal()" class="relative px-4 py-2 rounded-full bg-amber-100 hover:bg-amber-200 text-amber-900 text-sm font-semibold transition flex items-center gap-1.5">
+        <span>📅 預約紀錄</span>
+        <span id="booking-count" class="bg-amber-600 text-white text-xs px-2 py-0.5 rounded-full">0</span>
+      </button>
+    </div>
+  </header>
+
+  <!-- Hero 區塊 -->
+  <section class="relative overflow-hidden bg-gradient-to-br from-amber-100 via-orange-50 to-emerald-50 py-16 md:py-24">
+    <div class="max-w-6xl mx-auto px-4 grid md:grid-cols-2 gap-10 items-center">
+      <div>
+        <span class="inline-block px-3 py-1 rounded-full bg-white/80 text-amber-700 text-xs font-bold tracking-wide mb-4 shadow-sm">
+          ✨ 科學配對 × 透明中途 × 終身陪伴
+        </span>
+        <h1 class="text-3xl md:text-5xl font-extrabold text-stone-900 leading-tight mb-5">
+          不只是領養一隻狗，<br />
+          而是遇見<span class="text-amber-600">最適合你生活</span>的夥伴
+        </h1>
+        <p class="text-stone-600 text-base md:text-lg leading-relaxed mb-8">
+          滑過一張海報，開啟一段緣分。我們記錄每隻流浪毛孩的真實個性、掉毛程度與活動需求，先透過智慧配對找到默契，再預約實體互動，讓每次領養都是雙向奔赴的幸福。
+        </p>
+        <div class="flex flex-wrap gap-3">
+          <a href="#matcher" class="px-6 py-3 rounded-xl bg-amber-600 hover:bg-amber-700 text-white font-bold shadow-md transition">
+            🔍 開始智慧配對
+          </a>
+          <a href="#dogs" class="px-6 py-3 rounded-xl bg-white hover:bg-stone-50 text-stone-700 font-bold border border-stone-200 shadow-sm transition">
+            瀏覽待領養毛孩
+          </a>
+        </div>
+      </div>
+      <div class="bg-white p-6 rounded-3xl shadow-xl border border-amber-100">
+        <div class="flex items-center justify-between mb-4">
+          <span class="text-xs font-bold text-emerald-700 bg-emerald-100 px-3 py-1 rounded-full">本週焦點救援</span>
+          <span class="text-xs text-stone-400">台中・中途之家</span>
+        </div>
+        <div class="aspect-video rounded-2xl bg-gradient-to-tr from-amber-200 to-orange-100 flex items-center justify-center text-7xl mb-4">
+          🐕‍🦺
+        </div>
+        <h3 class="text-xl font-bold text-stone-900">米果 Migo・1.5 歲・低掉毛戶外小健將</h3>
+        <p class="text-sm text-stone-600 mt-2">
+          曾經在山區步道旁流浪，卻依然對人類充滿信任。體力充沛、毛髮短而好整理，最喜歡跟著人一起慢跑、露營吹風。
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 領養模式介紹 -->
+  <section id="model" class="max-w-6xl mx-auto px-4 py-16">
+    <div class="text-center max-w-2xl mx-auto mb-12">
+      <h2 class="text-2xl md:text-3xl font-extrabold text-stone-900">為什麼選擇「浪愛歸途」領養模式？</h2>
+      <p class="text-stone-600 mt-2">告別憑感覺碰運氣，用透明資訊與實地相處，大幅降低退養率。</p>
+    </div>
+    <div class="grid md:grid-cols-3 gap-6">
+      <div class="bg-white p-6 rounded-2xl border border-stone-100 shadow-sm">
+        <div class="text-3xl mb-3">📋</div>
+        <h3 class="font-bold text-lg mb-2">1. 透明健康與性格檔案</h3>
+        <p class="text-sm text-stone-600">每隻狗狗皆由中途家庭觀察至少 14 天，公開掉毛程度、運動量、親人度與過往救援故事。</p>
+      </div>
+      <div class="bg-white p-6 rounded-2xl border border-stone-100 shadow-sm">
+        <div class="text-3xl mb-3">🎯</div>
+        <h3 class="font-bold text-lg mb-2">2. 生活型態智慧配對</h3>
+        <p class="text-sm text-stone-600">依據你的戶外活動頻率、對掉毛的在意程度與居住空間，自動計算與毛孩的契合度。</p>
+      </div>
+      <div class="bg-white p-6 rounded-2xl border border-stone-100 shadow-sm">
+        <div class="text-3xl mb-3">🤝</div>
+        <h3 class="font-bold text-lg mb-2">3. 實地互動與試養陪伴</h3>
+        <p class="text-sm text-stone-600">線上預約到場散步互動，確認彼此來電再帶回家，並提供領養後行為諮詢支援。</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 智慧毛孩配對系統 -->
+  <section id="matcher" class="bg-white border-y border-amber-100 py-16">
+    <div class="max-w-4xl mx-auto px-4">
+      <div class="text-center mb-8">
+        <h2 class="text-2xl md:text-3xl font-extrabold text-stone-900">🎯 智慧毛孩配對系統</h2>
+        <p class="text-stone-600 mt-2">告訴我們你的生活習慣，立即找出與你最合拍的狗狗！</p>
+        <button onclick="applyOutdoorPreset()" class="mt-4 px-5 py-2.5 rounded-full bg-emerald-600 hover:bg-emerald-700 text-white text-sm font-bold shadow transition">
+          ✨ 一鍵體驗：戶外開朗＋低掉毛偏好
+        </button>
+      </div>
+
+      <div class="bg-amber-50/70 p-6 md:p-8 rounded-3xl border border-amber-200 grid md:grid-cols-3 gap-6">
+        <div>
+          <label class="block text-sm font-bold text-stone-700 mb-2">你的戶外運動頻率</label>
+          <select id="pref-activity" class="w-full rounded-xl border-stone-300 bg-white p-3 text-sm shadow-sm">
+            <option value="high">高（常爬山、跑步、露營）</option>
+            <option value="medium" selected>中（每天散步 30 分鐘）</option>
+            <option value="low">低（偏好室內安靜陪伴）</option>
+          </select>
+        </div>
+        <div>
+          <label class="block text-sm font-bold text-stone-700 mb-2">對「滿天飛狗毛」的接受度</label>
+          <select id="pref-shedding" class="w-full rounded-xl border-stone-300 bg-white p-3 text-sm shadow-sm">
+            <option value="low">很在意（希望極低掉毛）</option>
+            <option value="medium" selected>普通（可接受一般掉毛）</option>
+            <option value="high">完全不介意（毛越多越療癒）</option>
+          </select>
+        </div>
+        <div>
+          <label class="block text-sm font-bold text-stone-700 mb-2">偏好的狗狗性格</label>
+          <select id="pref-vibe" class="w-full rounded-xl border-stone-300 bg-white p-3 text-sm shadow-sm">
+            <option value="cheerful">開朗外向、喜歡交朋友</option>
+            <option value="gentle">溫柔黏人、情緒穩定</option>
+            <option value="independent">聰明獨立、好訓練</option>
+          </select>
+        </div>
+        <div class="md:col-span-3 flex justify-center pt-2">
+          <button onclick="runMatcher()" class="px-8 py-3 rounded-xl bg-amber-600 hover:bg-amber-700 text-white font-bold shadow-md transition">
+            計算契合度並排序毛孩
+          </button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 待領養毛孩列表 -->
+  <section id="dogs" class="max-w-6xl mx-auto px-4 py-16">
+    <div class="flex flex-col md:flex-row md:items-end justify-between mb-8 gap-4">
+      <div>
+        <h2 class="text-2xl md:text-3xl font-extrabold text-stone-900">🐶 等待回家的毛孩們</h2>
+        <p id="match-status" class="text-stone-600 mt-1 text-sm">點開卡片可閱讀完整救援故事、生成分享海報或直接預約見面。</p>
+      </div>
+    </div>
+    <div id="dogs-grid" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6"></div>
+  </section>
+
+  <!-- 幸福回家見證牆 -->
+  <section id="stories" class="bg-stone-900 text-stone-100 py-16">
+    <div class="max-w-6xl mx-auto px-4">
+      <div class="text-center max-w-2xl mx-auto mb-12">
+        <h2 class="text-2xl md:text-3xl font-extrabold">💛 幸福回家見證牆</h2>
+        <p class="text-stone-400 mt-2">曾經在街頭淋雨的小生命，如今都是家裡最閃亮的開心果。</p>
+      </div>
+      <div class="grid md:grid-cols-3 gap-6">
+        <div class="bg-stone-800 p-6 rounded-2xl border border-stone-700">
+          <p class="text-sm text-stone-300 leading-relaxed">「原本超怕家裡都是狗毛，透過配對遇到捲毛米克斯『布丁』，現在每個週末都帶牠去大坑爬山，牠笑起來的樣子真的治癒全家人！」</p>
+          <div class="mt-4 text-xs text-amber-400 font-bold">— 台中・小晴 ＆ 布丁（領養 8 個月）</div>
+        </div>
+        <div class="bg-stone-800 p-6 rounded-2xl border border-stone-700">
+          <p class="text-sm text-stone-300 leading-relaxed">「在網站看到『阿樂』被救援的故事直接紅了眼眶，預約見面那天牠主動把頭靠在我膝蓋上，我就知道牠是我的家人了。」</p>
+          <div class="mt-4 text-xs text-amber-400 font-bold">— 台北・阿凱 ＆ 阿樂（領養 1 年）</div>
+        </div>
+        <div class="bg-stone-800 p-6 rounded-2xl border border-stone-700">
+          <p class="text-sm text-stone-300 leading-relaxed">「透明的掉毛與活動量指標超實用，對新手非常友善。謝謝中途志工的用心照顧，讓『球球』這麼快就適應新家。」</p>
+          <div class="mt-4 text-xs text-amber-400 font-bold">— 高雄・林小姐一家 ＆ 球球（領養 5 個月）</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer class="text-center py-8 text-xs text-stone-500">
+    © 2026 浪愛歸途 PawHome・以領養代替購買，給流浪毛孩一個永遠的家。
+  </footer>
+
+  <!-- 狗狗詳細資料 Modal -->
+  <div id="detail-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 modal-backdrop">
+    <div class="bg-white rounded-3xl max-w-lg w-full p-6 md:p-8 shadow-2xl max-h-[90vh] overflow-y-auto relative">
+      <button onclick="closeModal('detail-modal')" class="absolute top-5 right-5 text-stone-400 hover:text-stone-700 text-xl font-bold">✕</button>
+      <div id="detail-content"></div>
+    </div>
+  </div>
+
+  <!-- 預約見面 Modal -->
+  <div id="booking-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 modal-backdrop">
+    <div class="bg-white rounded-3xl max-w-md w-full p-6 md:p-8 shadow-2xl relative">
+      <button onclick="closeModal('booking-modal')" class="absolute top-5 right-5 text-stone-400 hover:text-stone-700 text-xl font-bold">✕</button>
+      <h3 class="text-xl font-extrabold text-stone-900 mb-1">📅 預約實體見面互動</h3>
+      <p id="booking-dog-label" class="text-sm text-amber-700 font-semibold mb-5"></p>
+      <form id="booking-form" onsubmit="submitBooking(event)" class="space-y-4">
+        <input type="hidden" id="booking-dog-name" />
+        <div>
+          <label class="block text-xs font-bold text-stone-600 mb-1">你的稱呼</label>
+          <input required id="visitor-name" type="text" placeholder="例如：林小晴" class="w-full rounded-xl border border-stone-300 p-2.5 text-sm" />
+        </div>
+        <div>
+          <label class="block text-xs font-bold text-stone-600 mb-1">聯絡電話</label>
+          <input required id="visitor-phone" type="tel" placeholder="0912-345-678" class="w-full rounded-xl border border-stone-300 p-2.5 text-sm" />
+        </div>
+        <div>
+          <label class="block text-xs font-bold text-stone-600 mb-1">希望見面日期</label>
+          <input required id="visit-date" type="date" class="w-full rounded-xl border border-stone-300 p-2.5 text-sm" />
+        </div>
+        <button type="submit" class="w-full py-3 rounded-xl bg-amber-600 hover:bg-amber-700 text-white font-bold shadow transition">
+          送出預約並產生憑證
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- 預約紀錄 Modal -->
+  <div id="bookings-list-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 modal-backdrop">
+    <div class="bg-white rounded-3xl max-w-md w-full p-6 shadow-2xl max-h-[85vh] overflow-y-auto relative">
+      <button onclick="closeModal('bookings-list-modal')" class="absolute top-5 right-5 text-stone-400 hover:text-stone-700 text-xl font-bold">✕</button>
+      <h3 class="text-xl font-extrabold text-stone-900 mb-4">📅 我的預約紀錄</h3>
+      <div id="bookings-list-content" class="space-y-3"></div>
+    </div>
+  </div>
+
+  <script>
+    const dogs = [
+      {
+        id: 1, name: "米果 Migo", emoji: "🐕‍🦺", age: "1.5 歲", gender: "男生（已結紮）", location: "台中南區中途",
+        breed: "短毛梗犬混血", activity: "high", shedding: "low", vibe: "cheerful",
+        sheddingScore: 15, activityScore: 95,
+        tags: ["極低掉毛", "愛爬山跑步", "陽光開朗"],
+        story: "米果曾在大坑步道旁流浪三週，靠著山友分享水撐過來。被救援時腳掌磨破，卻還是拼命搖尾巴迎接志工。牠的短硬毛幾乎不掉毛，非常適合熱愛戶外運動的家庭！"
+      },
+      {
+        id: 2, name: "布丁 Pudding", emoji: "🐩", age: "2 歲", gender: "女生（已結紮）", location: "台北內湖中途",
+        breed: "捲毛米克斯", activity: "high", shedding: "low", vibe: "cheerful",
+        sheddingScore: 10, activityScore: 85,
+        tags: ["幾乎不掉毛", "愛去草地奔跑", "親人愛笑"],
+        story: "布丁原本在廢棄工廠外躲雨，全身毛髮打結。整理乾淨後變成一隻愛笑的捲毛小精靈，幾乎不掉毛、體力很好，最喜歡跟著人出門露營和去公園玩飛盤。"
+      },
+      {
+        id: 3, name: "阿樂 Lucky", emoji: "🐕", age: "1 歲", gender: "男生（已結紮）", location: "台中西屯中途",
+        breed: "台灣土狗米克斯", activity: "high", shedding: "low", vibe: "independent",
+        sheddingScore: 25, activityScore: 90,
+        tags: ["短毛好整理", "聰明好教", "戶外好夥伴"],
+        story: "阿樂是河堤邊被救援的幼犬，聰明又忠誠，一週就學會坐下與定點上廁所。短毛好清潔，喜歡跟著主人慢跑與探索大自然。"
+      },
+      {
+        id: 4, name: "麻糬 Mochi", emoji: "🐶", age: "3 歲", gender: "女生（已結紮）", location: "新北板橋中途",
+        breed: "雪納瑞混血", activity: "medium", shedding: "low", vibe: "gentle",
+        sheddingScore: 15, activityScore: 55,
+        tags: ["低掉毛", "溫柔安靜", "適合公寓"],
+        story: "麻糬曾被原飼主遺棄在公園長椅旁，一開始有點膽小，但在中途媽媽陪伴下重新敞開心扉。牠不愛亂叫、幾乎不掉毛，喜歡陪你散步和窩在沙發旁。"
+      },
+      {
+        id: 5, name: "可樂 Cola", emoji: "🦮", age: "2.5 歲", gender: "男生（已結紮）", location: "高雄左營中途",
+        breed: "黃金米克斯", activity: "high", shedding: "high", vibe: "cheerful",
+        sheddingScore: 85, activityScore: 90,
+        tags: ["超級暖男", "愛玩水", "毛量豐厚"],
+        story: "可樂是在海邊被發現的親人狗狗，個性像大太陽一樣溫暖，雖然換毛季毛量驚人，但牠給你的熱情與擁抱絕對加倍奉還。"
+      },
+      {
+        id: 6, name: "豆豆 Bean", emoji: "🐕", age: "4 歲", gender: "男生（已結紮）", location: "台南東區中途",
+        breed: "柴犬混血", activity: "medium", shedding: "medium", vibe: "independent",
+        sheddingScore: 60, activityScore: 60,
+        tags: ["情緒穩定", "散步小達人", "獨立乖巧"],
+        story: "豆豆曾獨自在夜市周邊覓食，被愛媽帶回照顧後展現出超乎想像的冷靜與禮貌。每天散步兩次就很滿足，不拆家也不黏人過度。"
+      }
+    ];
+
+    let currentDogs = dogs.map(d => ({ ...d, matchScore: null }));
+
+    function renderDogs() {
+      const grid = document.getElementById("dogs-grid");
+      grid.innerHTML = currentDogs.map(dog => `
+        <div class="bg-white rounded-3xl border border-stone-100 shadow-sm hover:shadow-md transition overflow-hidden flex flex-col">
+          <div class="relative bg-amber-50 h-44 flex items-center justify-center text-7xl">
+            ${dog.emoji}
+            ${dog.matchScore !== null ? `<span class="absolute top-3 right-3 bg-emerald-600 text-white text-xs font-extrabold px-3 py-1 rounded-full shadow">契合度 ${dog.matchScore}%</span>` : ""}
+            <span class="absolute bottom-3 left-3 bg-white/90 text-stone-700 text-xs font-semibold px-2.5 py-1 rounded-full">${dog.location}</span>
+          </div>
+          <div class="p-5 flex-1 flex flex-col">
+            <div class="flex items-baseline justify-between">
+              <h3 class="text-lg font-extrabold text-stone-900">${dog.name}</h3>
+              <span class="text-xs text-stone-500">${dog.age}・${dog.gender}</span>
+            </div>
+            <div class="flex flex-wrap gap-1.5 my-3">
+              ${dog.tags.map(t => `<span class="text-xs bg-amber-100/80 text-amber-900 px-2.5 py-0.5 rounded-full font-medium">#${t}</span>`).join("")}
+            </div>
+            <div class="space-y-2 text-xs text-stone-600 mb-4">
+              <div>
+                <div class="flex justify-between mb-1"><span>掉毛程度（越低越少毛）</span><span>${dog.sheddingScore}%</span></div>
+                <div class="w-full bg-stone-100 rounded-full h-1.5"><div class="bg-emerald-500 h-1.5 rounded-full" style="width:${dog.sheddingScore}%"></div></div>
+              </div>
+              <div>
+                <div class="flex justify-between mb-1"><span>戶外活動需求</span><span>${dog.activityScore}%</span></div>
+                <div class="w-full bg-stone-100 rounded-full h-1.5"><div class="bg-amber-500 h-1.5 rounded-full" style="width:${dog.activityScore}%"></div></div>
+              </div>
+            </div>
+            <div class="mt-auto flex gap-2 pt-2">
+              <button onclick="openDetail(${dog.id})" class="flex-1 py-2 rounded-xl bg-stone-100 hover:bg-stone-200 text-stone-800 text-xs font-bold transition">看救援故事</button>
+              <button onclick="openBooking('${dog.name}')" class="flex-1 py-2 rounded-xl bg-amber-600 hover:bg-amber-700 text-white text-xs font-bold transition">預約見面</button>
+            </div>
+          </div>
+        </div>
+      `).join("");
+    }
+
+    function applyOutdoorPreset() {
+      document.getElementById("pref-activity").value = "high";
+      document.getElementById("pref-shedding").value = "low";
+      document.getElementById("pref-vibe").value = "cheerful";
+      runMatcher();
+      document.getElementById("dogs").scrollIntoView({ behavior: "smooth" });
+    }
+
+    function runMatcher() {
+      const act = document.getElementById("pref-activity").value;
+      const shed = document.getElementById("pref-shedding").value;
+      const vibe = document.getElementById("pref-vibe").value;
+
+      currentDogs = dogs.map(d => {
+        let score = 55;
+        if (d.activity === act) score += 20;
+        if (d.shedding === shed) score += 15;
+        else if (shed === "low" && d.shedding === "high") score -= 20;
+        if (d.vibe === vibe) score += 10;
+        return { ...d, matchScore: Math.min(99, Math.max(40, score)) };
+      }).sort((a, b) => b.matchScore - a.matchScore);
+
+      document.getElementById("match-status").innerText = "✨ 已依據你的生活偏好完成配對，契合度最高的毛孩已排在最前面！";
+      renderDogs();
+    }
+
+    function openDetail(id) {
+      const dog = dogs.find(d => d.id === id);
+      const posterText = `🐾【尋找永遠的家】${dog.name}（${dog.age}／${dog.breed}）\n📍地點：${dog.location}\n✨特色：${dog.tags.join("、")}\n💛故事：${dog.story}\n快來浪愛歸途 PawHome 預約跟牠見面吧！`;
+      document.getElementById("detail-content").innerHTML = `
+        <div class="text-5xl mb-3">${dog.emoji}</div>
+        <h3 class="text-2xl font-extrabold text-stone-900">${dog.name}</h3>
+        <p class="text-sm text-stone-500 mb-4">${dog.breed}・${dog.age}・${dog.gender}・${dog.location}</p>
+        <div class="bg-amber-50 p-4 rounded-2xl border border-amber-100 mb-4">
+          <h4 class="text-xs font-bold text-amber-800 mb-1">💛 牠的救援故事</h4>
+          <p class="text-sm text-stone-700 leading-relaxed">${dog.story}</p>
+        </div>
+        <div class="bg-stone-50 p-4 rounded-2xl border border-stone-200 mb-5">
+          <h4 class="text-xs font-bold text-stone-700 mb-2">📣 社群領養海報文案預覽</h4>
+          <p class="text-xs text-stone-600 whitespace-pre-line">${posterText}</p>
+          <button onclick="copyPoster(\`${posterText.replace(/`/g, "")}\`)" class="mt-3 px-4 py-1.5 rounded-lg bg-stone-800 hover:bg-stone-900 text-white text-xs font-bold">
+            📋 複製分享海報文案
+          </button>
+        </div>
+        <button onclick="closeModal('detail-modal'); openBooking('${dog.name}')" class="w-full py-3 rounded-xl bg-amber-600 hover:bg-amber-700 text-white font-bold">
+          立即預約與 ${dog.name} 見面
+        </button>
+      `;
+      openModal("detail-modal");
+    }
+
+    function copyPoster(text) {
+      navigator.clipboard.writeText(text).then(() => alert("已複製領養海報文案！可以直接貼到 IG / FB 分享。"));
+    }
+
+    function openBooking(dogName) {
+      document.getElementById("booking-dog-name").value = dogName;
+      document.getElementById("booking-dog-label").innerText = `預約對象：${dogName}`;
+      openModal("booking-modal");
+    }
+
+    function submitBooking(e) {
+      e.preventDefault();
+      const record = {
+        id: "PAW-" + Math.floor(100000 + Math.random() * 900000),
+        dog: document.getElementById("booking-dog-name").value,
+        name: document.getElementById("visitor-name").value,
+        phone: document.getElementById("visitor-phone").value,
+        date: document.getElementById("visit-date").value
+      };
+      const list = JSON.parse(localStorage.getItem("pawhome_bookings") || "[]");
+      list.unshift(record);
+      localStorage.setItem("pawhome_bookings", JSON.stringify(list));
+      updateBookingCount();
+      closeModal("booking-modal");
+      e.target.reset();
+      alert(`預約成功！憑證編號：${record.id}\n期待你與 ${record.dog} 的見面！`);
+    }
+
+    function openBookingsModal() {
+      const list = JSON.parse(localStorage.getItem("pawhome_bookings") || "[]");
+      const container = document.getElementById("bookings-list-content");
+      if (list.length === 0) {
+        container.innerHTML = `<p class="text-sm text-stone-500 text-center py-6">目前還沒有預約紀錄喔！快去挑選有緣的毛孩吧。</p>`;
+      } else {
+        container.innerHTML = list.map(b => `
+          <div class="p-4 rounded-2xl bg-amber-50 border border-amber-200 text-sm">
+            <div class="flex justify-between font-bold text-amber-900">
+              <span>🐾 ${b.dog}</span>
+              <span class="text-xs bg-white px-2 py-0.5 rounded-full">${b.id}</span>
+            </div>
+            <div class="text-xs text-stone-600 mt-1">預約人：${b.name}（${b.phone}）</div>
+            <div class="text-xs text-stone-600">見面日期：${b.date}</div>
+          </div>
+        `).join("");
+      }
+      openModal("bookings-list-modal");
+    }
+
+    function updateBookingCount() {
+      const list = JSON.parse(localStorage.getItem("pawhome_bookings") || "[]");
+      document.getElementById("booking-count").innerText = list.length;
+    }
+
+    function openModal(id) {
+      const el = document.getElementById(id);
+      el.classList.remove("hidden");
+      el.classList.add("flex");
+    }
+
+    function closeModal(id) {
+      const el = document.getElementById(id);
+      el.classList.add("hidden");
+      el.classList.remove("flex");
+    }
+
+    renderDogs();
+    updateBookingCount();
+  </script>
+</body>
+</html>
