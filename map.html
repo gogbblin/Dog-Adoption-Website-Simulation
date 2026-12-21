@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>GIS 熱區通報地圖｜PawHome 浪愛歸途 × 興大浪浪共好網</title>
+  <meta name="description" content="中興大學暨南區周邊 GIS 熱區通報與巡守地圖，含 150 公尺模糊定位保護。" />
+  <link rel="icon" href="images/favicon.svg" type="image/svg+xml" />
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="js/tw-config.js"></script>
+  
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;600;700;800;900&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body class="min-h-screen flex flex-col antialiased page-map" data-page="map">
+
+  <div class="bg-pine-800 text-pine-100 text-[11px] sm:text-xs py-1.5 px-4">
+    <div class="max-w-7xl mx-auto flex flex-wrap items-center gap-x-3 gap-y-1">
+      <span class="px-2 py-0.5 rounded bg-amberbrand-500 text-white font-black">期末成果</span>
+      <span class="font-bold text-amber-200">FinalRep0253115AGrp3</span>
+      <span>《給浪浪一個家：從責任飼養、收容治療到認養的興大社區動物友善計畫》</span>
+    </div>
+  </div>
+  <header class="sticky top-0 z-40 bg-cream-50/95 backdrop-blur-md border-b border-amber-200/70">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between gap-3 py-2.5">
+        <a href="index.html" class="flex items-center gap-2 sm:gap-2.5 min-w-0 group">
+          <div class="w-9 h-9 sm:w-10 sm:h-10 rounded-2xl bg-gradient-to-br from-amberbrand-500 to-amberbrand-600 text-white flex items-center justify-center shadow-md shadow-amberbrand-500/25 group-hover:scale-105 transition">
+            <i class="fa-solid fa-paw text-lg"></i>
+          </div>
+          <div>
+            <span class="block font-black text-sm sm:text-lg tracking-tight text-pine-800 leading-none">PawHome <span class="text-amberbrand-500">浪愛歸途</span></span>
+            <span class="hidden sm:block text-[10px] font-bold tracking-wider text-stone-500 mt-0.5">× 興大浪浪共好網・52 狗 + 10 貓</span>
+          </div>
+        </a>
+        <div class="flex items-center gap-1 sm:gap-2 shrink-0">
+          <button type="button" onclick="headerAction('compare')" class="flex items-center gap-1.5 px-2 sm:px-3 py-2 rounded-xl bg-white border border-amber-200 text-stone-700 hover:border-amberbrand-500 transition text-xs sm:text-sm font-bold" title="比較清單">
+            <i class="fa-solid fa-scale-balanced text-pine-600"></i><span class="hidden sm:inline">比較</span>
+            <span id="compare-badge" class="min-w-[20px] h-5 px-1 rounded-full bg-pine-600 text-white text-[11px] font-extrabold flex items-center justify-center">0</span>
+          </button>
+          <button type="button" onclick="headerAction('fav')" class="flex items-center gap-1.5 px-2 sm:px-3 py-2 rounded-xl bg-white border border-amber-200 text-stone-700 hover:border-rose-400 transition text-xs sm:text-sm font-bold" title="收藏清單">
+            <i class="fa-solid fa-heart text-rose-500"></i><span class="hidden sm:inline">收藏</span>
+            <span id="fav-badge" class="min-w-[20px] h-5 px-1 rounded-full bg-rose-500 text-white text-[11px] font-extrabold flex items-center justify-center">0</span>
+          </button>
+          <button type="button" onclick="headerAction('bookings')" class="flex items-center gap-1.5 px-2 sm:px-3 py-2 rounded-xl bg-pine-700 text-white hover:bg-pine-800 shadow-sm transition text-xs sm:text-sm font-bold" title="預約紀錄">
+            <i class="fa-regular fa-calendar-check"></i><span class="hidden sm:inline">預約</span>
+            <span id="booking-badge" class="min-w-[20px] h-5 px-1 rounded-full bg-amberbrand-500 text-white text-[11px] font-extrabold flex items-center justify-center">0</span>
+          </button>
+        </div>
+      </div>
+      <nav aria-label="主要功能導覽" class="flex gap-1.5 overflow-x-auto pb-2.5 -mx-1 px-1">
+        <a href="index.html" class="shrink-0 inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs sm:text-sm font-bold transition text-stone-700 hover:bg-amber-100"><i class="fa-solid fa-house text-[0.85em] opacity-80"></i>首頁與願景</a><a href="adopt.html" class="shrink-0 inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs sm:text-sm font-bold transition text-stone-700 hover:bg-amber-100"><i class="fa-solid fa-paw text-[0.85em] opacity-80"></i>適性配對與認養</a><a href="map.html" aria-current="page" class="shrink-0 inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs sm:text-sm font-bold transition bg-pine-800 text-white"><i class="fa-solid fa-map-location-dot text-[0.85em] opacity-80"></i>GIS 通報地圖</a><a href="sop.html" class="shrink-0 inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs sm:text-sm font-bold transition text-stone-700 hover:bg-amber-100"><i class="fa-solid fa-clipboard-check text-[0.85em] opacity-80"></i>申辦 SOP 與檢核</a><a href="data.html" class="shrink-0 inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs sm:text-sm font-bold transition text-stone-700 hover:bg-amber-100"><i class="fa-solid fa-chart-line text-[0.85em] opacity-80"></i>數據與志工排班</a><a href="quiz.html" class="shrink-0 inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs sm:text-sm font-bold transition text-stone-700 hover:bg-amber-100"><i class="fa-solid fa-graduation-cap text-[0.85em] opacity-80"></i>生命教育測驗</a><a href="poster.html" class="shrink-0 inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs sm:text-sm font-bold transition text-stone-700 hover:bg-amber-100"><i class="fa-solid fa-image text-[0.85em] opacity-80"></i>海報與影片</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="flex-1 max-w-7xl w-full mx-auto px-4 py-6 space-y-8">
+    <section id="tab-map" class="tab-panel space-y-6">
+      <div class="bg-white rounded-2xl p-6 shadow-sm border border-slate-200 space-y-5">
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <div>
+            <span class="text-xs font-bold px-2.5 py-1 rounded border member-p">空間通報與隱私防護模組</span>
+            <h2 class="text-2xl font-black text-slate-900 mt-1">中興大學暨南區周邊 GIS 熱區通報與巡守地圖</h2>
+            <p class="text-xs text-slate-500">內建 `obfuscateForPublicView(lat, lng, 150)` 150公尺模糊定位保護，防範惡意棄養或傷害動物行為</p>
+          </div>
+          <div class="flex items-center gap-2 bg-purple-50 border border-purple-200 px-3 py-2 rounded-xl">
+            <label for="toggle-privacy-mode" class="text-xs font-bold text-purple-900 cursor-pointer">定位權限模式：</label>
+            <select id="toggle-privacy-mode" class="text-xs font-bold bg-white border border-purple-300 rounded-lg px-2.5 py-1 text-purple-900">
+              <option value="public">一般民眾視角 (150m 模糊保護圈)</option>
+              <option value="volunteer">懷生社/動保志工視角 (精確座標)</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+          <!-- Interactive Map Canvas -->
+          <div class="lg:col-span-7 bg-emerald-950/5 rounded-2xl border-2 border-emerald-700/20 p-4 flex flex-col justify-between space-y-3">
+            <div class="flex flex-wrap items-center justify-between gap-2 text-xs">
+              <span id="privacy-status-badge" class="font-bold text-purple-800 bg-purple-100 px-2.5 py-1 rounded-full">
+                🔒 已啟用 150m 模糊定位隱私保護（公開安全模式）
+              </span>
+              <div class="flex items-center gap-3 font-semibold">
+                <span class="inline-flex items-center gap-1 text-emerald-700"><span class="w-2.5 h-2.5 rounded-full bg-emerald-600"></span>醫療/中途站</span>
+                <span class="inline-flex items-center gap-1 text-orange-700"><span class="w-2.5 h-2.5 rounded-full bg-orange-600"></span>待絕育/通報點</span>
+                <span class="inline-flex items-center gap-1 text-purple-700"><span class="w-2.5 h-2.5 rounded-full bg-purple-600"></span>乾淨餵食巡守點</span>
+              </div>
+            </div>
+
+            <!-- Interactive SVG Campus & Neighborhood Map -->
+            <div class="relative w-full aspect-[16/11] bg-emerald-50 rounded-xl overflow-hidden border border-emerald-200 select-none">
+              <svg id="nchu-gis-svg" viewBox="0 0 800 550" class="w-full h-full">
+                <!-- Background blocks -->
+                <rect x="0" y="0" width="800" height="550" fill="#ECFDF5" />
+                <!-- NCHU Campus Zone -->
+                <rect x="80" y="60" width="440" height="260" rx="18" fill="#D1FAE5" stroke="#10B981" stroke-width="2" stroke-dasharray="6,4" />
+                <text x="105" y="92" fill="#065F46" font-size="16" font-weight="bold">國立中興大學校區 (NCHU Campus)</text>
+
+                <!-- Roads -->
+                <!-- 興大路 -->
+                <line x1="0" y1="320" x2="800" y2="320" stroke="#94A3B8" stroke-width="18" />
+                <text x="640" y="310" fill="#334155" font-size="13" font-weight="bold">興大路 (Xingda Rd.)</text>
+                <!-- 學府路 -->
+                <line x1="520" y1="0" x2="520" y2="550" stroke="#94A3B8" stroke-width="14" />
+                <text x="532" y="45" fill="#334155" font-size="13" font-weight="bold">學府路 (Xuefu Rd.)</text>
+                <!-- 忠孝路商圈 -->
+                <line x1="520" y1="140" x2="800" y2="140" stroke="#CBD5E1" stroke-width="12" />
+                <text x="610" y="128" fill="#475569" font-size="13" font-weight="bold">忠孝路夜市商圈周邊巷弄</text>
+
+                <!-- 綠川水岸廊道 / 康橋水岸 -->
+                <path d="M 0 410 Q 260 390 520 415 T 800 400" fill="none" stroke="#38BDF8" stroke-width="24" opacity="0.75" />
+                <text x="180" y="445" fill="#0369A1" font-size="14" font-weight="bold">綠川水岸廊道 ／ 南區頂橋仔頭社區交界</text>
+
+                <!-- Dynamic Hotspot Pins Group -->
+                <g id="map-pins-layer"></g>
+              </svg>
+            </div>
+
+            <!-- Selected Hotspot Detail Bar -->
+            <div id="map-selected-info" class="p-3.5 rounded-xl bg-white border border-slate-200 text-xs flex flex-wrap items-center justify-between gap-2">
+              <div>
+                <span class="font-bold text-slate-900" id="pin-detail-title">點選地圖上的標記點查看踏查詳情與座標狀態</span>
+                <p class="text-slate-600 mt-0.5" id="pin-detail-desc">目前顯示 5 個校園與社區重點監控節點（圖 1-1 ～ 圖 1-3 實地踏查位置）。</p>
+              </div>
+              <span id="pin-detail-coord" class="font-mono text-xs px-2.5 py-1 rounded bg-slate-100 text-slate-700">24.1235°N, 120.6753°E (±150m)</span>
+            </div>
+          </div>
+
+          <!-- Right Column: Add New Report Form & Recent Reports Log -->
+          <div class="lg:col-span-5 flex flex-col justify-between space-y-4">
+            <form id="hotspot-report-form" class="p-5 rounded-xl bg-slate-50 border border-slate-200 space-y-3">
+              <h3 class="text-base font-bold text-slate-900">📍 新增社區浪浪通報 ／ 走失協尋紀錄</h3>
+              <p class="text-xs text-slate-500">通報送出後將自動套用 150m 模糊定位保護，並即時通知興大懷生社與巡守志工。</p>
+
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                <div>
+                  <label for="rep-zone" class="block text-xs font-bold text-slate-700 mb-1">通報場域位置</label>
+                  <select id="rep-zone" class="w-full rounded-lg border border-slate-300 px-2.5 py-1.5 text-xs bg-white">
+                    <option value="綠川水岸廊道">興大路與綠川水岸廊道 (圖1-2)</option>
+                    <option value="浪浪樂活醫療室">興大獸醫醫院/醫療室周邊 (圖1-1)</option>
+                    <option value="學府忠孝商圈">學府路與忠孝路商圈巷弄 (圖1-3)</option>
+                    <option value="頂橋仔頭社區">南區頂橋仔頭社區公園</option>
+                  </select>
+                </div>
+                <div>
+                  <label for="rep-type" class="block text-xs font-bold text-slate-700 mb-1">通報事件類別</label>
+                  <select id="rep-type" class="w-full rounded-lg border border-slate-300 px-2.5 py-1.5 text-xs bg-white">
+                    <option value="待絕育母犬/幼貓通報">待絕育母犬／幼貓潮通報 (TNVR)</option>
+                    <option value="隨意餵食廚餘待清理">隨意餵食／垃圾翻倒待清理</option>
+                    <option value="親人浪浪待中途認養">發現親人溫馴犬貓 (可安排認養)</option>
+                    <option value="疑似走失家犬貓協尋">疑似走失家犬貓協尋</option>
+                  </select>
+                </div>
+              </div>
+
+              <div>
+                <label for="rep-note" class="block text-xs font-bold text-slate-700 mb-1">現場觀察描述（特徵、剪耳狀態、健康情形）</label>
+                <input type="text" id="rep-note" required placeholder="例如：發現虎斑母貓帶3隻幼貓，尚未剪耳，需誘捕絕育與中途安置" class="w-full rounded-lg border border-slate-300 px-3 py-1.5 text-xs bg-white" />
+              </div>
+
+              <button type="submit" class="w-full py-2 px-4 rounded-lg bg-orange-600 hover:bg-orange-500 text-white font-bold text-xs transition shadow">
+                送出安全模糊定位通報
+              </button>
+            </form>
+
+            <div class="p-4 rounded-xl bg-white border border-slate-200 space-y-2.5 flex-1">
+              <h4 class="text-xs font-bold text-slate-800 uppercase tracking-wider">近期實地踏查與社區通報紀錄</h4>
+              <div id="report-log-list" class="space-y-2 max-h-56 overflow-y-auto pr-1">
+                <!-- Populated by JS -->
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="bg-stone-900 text-stone-400 py-10 px-4 text-xs sm:text-sm mt-auto">
+    <div class="max-w-7xl mx-auto grid md:grid-cols-2 gap-6">
+      <div class="space-y-1.5">
+        <p class="font-extrabold text-white text-base">🐾 PawHome 浪愛歸途 × 興大浪浪共好網</p>
+        <p>流浪動物安置認養到社區永續發展平台・期末成果（FinalRep0253115AGrp3）</p>
+        <p>實踐場域：國立中興大學（浪浪樂活醫療室／懷生社）× 臺中市南區周邊社區（頂橋仔頭／綠川水岸／學府商圈）</p>
+      </div>
+      <div class="space-y-1.5 md:text-right">
+        <p>以領養代替購買・誠實面對每隻毛孩的過去與需求，給牠們一個不離不棄的家。</p>
+        <p class="text-stone-500 text-xs">本網站為課程專題模擬平台，毛孩檔案、預約與留言僅存在你的瀏覽器中，不會傳送到任何伺服器。</p>
+      </div>
+    </div>
+  </footer>
+
+  <div id="toast-box" class="fixed bottom-5 right-5 z-50 hidden max-w-sm bg-pine-800 text-white px-4 py-3 rounded-xl shadow-xl border border-white/15 flex items-center gap-3">
+    <span class="w-2.5 h-2.5 rounded-full bg-emerald-400 shrink-0"></span>
+    <p id="toast-msg" class="text-sm font-medium"></p>
+  </div>
+  <script src="js/common.js"></script>
+  <script src="js/community.js"></script>
+</body>
+</html>

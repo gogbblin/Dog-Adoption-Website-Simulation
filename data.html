@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>數據分析與志工排班｜PawHome 浪愛歸途 × 興大浪浪共好網</title>
+  <meta name="description" content="全國遊蕩犬調查、六都認領養率分析與社區志工排班。" />
+  <link rel="icon" href="images/favicon.svg" type="image/svg+xml" />
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="js/tw-config.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;600;700;800;900&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body class="min-h-screen flex flex-col antialiased page-data" data-page="data">
+
+  <div class="bg-pine-800 text-pine-100 text-[11px] sm:text-xs py-1.5 px-4">
+    <div class="max-w-7xl mx-auto flex flex-wrap items-center gap-x-3 gap-y-1">
+      <span class="px-2 py-0.5 rounded bg-amberbrand-500 text-white font-black">期末成果</span>
+      <span class="font-bold text-amber-200">FinalRep0253115AGrp3</span>
+      <span>《給浪浪一個家：從責任飼養、收容治療到認養的興大社區動物友善計畫》</span>
+    </div>
+  </div>
+  <header class="sticky top-0 z-40 bg-cream-50/95 backdrop-blur-md border-b border-amber-200/70">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between gap-3 py-2.5">
+        <a href="index.html" class="flex items-center gap-2 sm:gap-2.5 min-w-0 group">
+          <div class="w-9 h-9 sm:w-10 sm:h-10 rounded-2xl bg-gradient-to-br from-amberbrand-500 to-amberbrand-600 text-white flex items-center justify-center shadow-md shadow-amberbrand-500/25 group-hover:scale-105 transition">
+            <i class="fa-solid fa-paw text-lg"></i>
+          </div>
+          <div>
+            <span class="block font-black text-sm sm:text-lg tracking-tight text-pine-800 leading-none">PawHome <span class="text-amberbrand-500">浪愛歸途</span></span>
+            <span class="hidden sm:block text-[10px] font-bold tracking-wider text-stone-500 mt-0.5">× 興大浪浪共好網・52 狗 + 10 貓</span>
+          </div>
+        </a>
+        <div class="flex items-center gap-1 sm:gap-2 shrink-0">
+          <button type="button" onclick="headerAction('compare')" class="flex items-center gap-1.5 px-2 sm:px-3 py-2 rounded-xl bg-white border border-amber-200 text-stone-700 hover:border-amberbrand-500 transition text-xs sm:text-sm font-bold" title="比較清單">
+            <i class="fa-solid fa-scale-balanced text-pine-600"></i><span class="hidden sm:inline">比較</span>
+            <span id="compare-badge" class="min-w-[20px] h-5 px-1 rounded-full bg-pine-600 text-white text-[11px] font-extrabold flex items-center justify-center">0</span>
+          </button>
+          <button type="button" onclick="headerAction('fav')" class="flex items-center gap-1.5 px-2 sm:px-3 py-2 rounded-xl bg-white border border-amber-200 text-stone-700 hover:border-rose-400 transition text-xs sm:text-sm font-bold" title="收藏清單">
+            <i class="fa-solid fa-heart text-rose-500"></i><span class="hidden sm:inline">收藏</span>
+            <span id="fav-badge" class="min-w-[20px] h-5 px-1 rounded-full bg-rose-500 text-white text-[11px] font-extrabold flex items-center justify-center">0</span>
+          </button>
+          <button type="button" onclick="headerAction('bookings')" class="flex items-center gap-1.5 px-2 sm:px-3 py-2 rounded-xl bg-pine-700 text-white hover:bg-pine-800 shadow-sm transition text-xs sm:text-sm font-bold" title="預約紀錄">
+            <i class="fa-regular fa-calendar-check"></i><span class="hidden sm:inline">預約</span>
+            <span id="booking-badge" class="min-w-[20px] h-5 px-1 rounded-full bg-amberbrand-500 text-white text-[11px] font-extrabold flex items-center justify-center">0</span>
+          </button>
+        </div>
+      </div>
+      <nav aria-label="主要功能導覽" class="flex gap-1.5 overflow-x-auto pb-2.5 -mx-1 px-1">
+        <a href="index.html" class="shrink-0 inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs sm:text-sm font-bold transition text-stone-700 hover:bg-amber-100"><i class="fa-solid fa-house text-[0.85em] opacity-80"></i>首頁與願景</a><a href="adopt.html" class="shrink-0 inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs sm:text-sm font-bold transition text-stone-700 hover:bg-amber-100"><i class="fa-solid fa-paw text-[0.85em] opacity-80"></i>適性配對與認養</a><a href="map.html" class="shrink-0 inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs sm:text-sm font-bold transition text-stone-700 hover:bg-amber-100"><i class="fa-solid fa-map-location-dot text-[0.85em] opacity-80"></i>GIS 通報地圖</a><a href="sop.html" class="shrink-0 inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs sm:text-sm font-bold transition text-stone-700 hover:bg-amber-100"><i class="fa-solid fa-clipboard-check text-[0.85em] opacity-80"></i>申辦 SOP 與檢核</a><a href="data.html" aria-current="page" class="shrink-0 inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs sm:text-sm font-bold transition bg-pine-800 text-white"><i class="fa-solid fa-chart-line text-[0.85em] opacity-80"></i>數據與志工排班</a><a href="quiz.html" class="shrink-0 inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs sm:text-sm font-bold transition text-stone-700 hover:bg-amber-100"><i class="fa-solid fa-graduation-cap text-[0.85em] opacity-80"></i>生命教育測驗</a><a href="poster.html" class="shrink-0 inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs sm:text-sm font-bold transition text-stone-700 hover:bg-amber-100"><i class="fa-solid fa-image text-[0.85em] opacity-80"></i>海報與影片</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="flex-1 max-w-7xl w-full mx-auto px-4 py-6 space-y-8">
+    <section id="tab-data" class="tab-panel space-y-6">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+        <!-- Charts Column -->
+        <div class="lg:col-span-7 bg-white rounded-2xl p-6 shadow-sm border border-slate-200 space-y-5">
+          <div>
+            <span class="text-xs font-bold px-2.5 py-1 rounded border member-p">全國與在地數據分析報告</span>
+            <h2 class="text-xl font-black text-slate-900 mt-1">農業部全國遊蕩犬調查與六都認領養率分析</h2>
+            <p class="text-xs text-slate-500">資料來源：農業部動物保護資訊網（107–113年調查）及全國公立動物收容所收容處理統計表</p>
+          </div>
+
+          <div class="space-y-4">
+            <div class="p-4 rounded-xl bg-slate-50 border border-slate-200">
+              <h3 class="text-xs font-bold text-slate-700 mb-2">圖表 1：107–113 年全國遊蕩犬推估數量趨勢（113 年創 7 年新低，減幅 11.34%）</h3>
+              <div class="relative h-56">
+                <canvas id="chart-stray-trend"></canvas>
+              </div>
+            </div>
+
+            <div class="p-4 rounded-xl bg-slate-50 border border-slate-200">
+              <h3 class="text-xs font-bold text-slate-700 mb-2">圖表 2：六都收容認領養率比較與本專案社區媒合目標 (85%)</h3>
+              <div class="relative h-56">
+                <canvas id="chart-city-adopt"></canvas>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Interactive Volunteer Shift Board -->
+        <div class="lg:col-span-5 bg-white rounded-2xl p-6 shadow-sm border border-slate-200 flex flex-col justify-between space-y-4">
+          <div class="space-y-2">
+            <span class="text-xs font-bold px-2.5 py-1 rounded border member-o">社區共管與志工協作模組</span>
+            <h2 class="text-xl font-black text-slate-900 mt-1">本週社區巡守與醫療室志工排班認領</h2>
+            <p class="text-xs text-slate-500">落實「不隨意餵食、定時巡檢清潔、廚餘分類回收」，點擊按鈕即可即時報名認領班次：</p>
+          </div>
+
+          <div id="volunteer-shift-list" class="space-y-3 flex-1">
+            <!-- Populated by JS -->
+          </div>
+
+          <div class="p-3.5 rounded-xl bg-amber-50 border border-amber-200 text-xs text-amber-900">
+            <strong>💡 社區推廣活動預告：</strong> 本週六 14:00–17:00 於興大綠川水岸舉辦<strong>「浪浪找家大作戰！」實體認養與生命教育擺攤</strong>，歡迎師生與南區里民蒞臨！
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="bg-stone-900 text-stone-400 py-10 px-4 text-xs sm:text-sm mt-auto">
+    <div class="max-w-7xl mx-auto grid md:grid-cols-2 gap-6">
+      <div class="space-y-1.5">
+        <p class="font-extrabold text-white text-base">🐾 PawHome 浪愛歸途 × 興大浪浪共好網</p>
+        <p>流浪動物安置認養到社區永續發展平台・期末成果（FinalRep0253115AGrp3）</p>
+        <p>實踐場域：國立中興大學（浪浪樂活醫療室／懷生社）× 臺中市南區周邊社區（頂橋仔頭／綠川水岸／學府商圈）</p>
+      </div>
+      <div class="space-y-1.5 md:text-right">
+        <p>以領養代替購買・誠實面對每隻毛孩的過去與需求，給牠們一個不離不棄的家。</p>
+        <p class="text-stone-500 text-xs">本網站為課程專題模擬平台，毛孩檔案、預約與留言僅存在你的瀏覽器中，不會傳送到任何伺服器。</p>
+      </div>
+    </div>
+  </footer>
+
+  <div id="toast-box" class="fixed bottom-5 right-5 z-50 hidden max-w-sm bg-pine-800 text-white px-4 py-3 rounded-xl shadow-xl border border-white/15 flex items-center gap-3">
+    <span class="w-2.5 h-2.5 rounded-full bg-emerald-400 shrink-0"></span>
+    <p id="toast-msg" class="text-sm font-medium"></p>
+  </div>
+  <script src="js/common.js"></script>
+  <script src="js/community.js"></script>
+</body>
+</html>
