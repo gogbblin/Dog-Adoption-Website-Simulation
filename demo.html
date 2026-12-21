@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>網站功能展示影片｜PawHome 浪愛歸途 × 興大浪浪共好網</title>
+  <meta name="description" content="PawHome 浪愛歸途網站功能展示影片：導覽員介紹與使用者情境模擬。" />
+  <link rel="icon" href="images/favicon.svg" type="image/svg+xml" />
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="js/tw-config.js"></script>
+  
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;600;700;800;900&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body class="min-h-screen flex flex-col antialiased page-demo" data-page="demo">
+
+  <div class="bg-pine-800 text-pine-100 text-[11px] sm:text-xs py-1.5 px-4">
+    <div class="max-w-7xl mx-auto flex flex-wrap items-center gap-x-3 gap-y-1">
+      <span class="px-2 py-0.5 rounded bg-amberbrand-500 text-white font-black">期末成果</span>
+      <span class="font-bold text-amber-200">FinalRep0253115AGrp3</span>
+      <span>《給浪浪一個家：從責任飼養、收容治療到認養的興大社區動物友善計畫》</span>
+    </div>
+  </div>
+  <header class="sticky top-0 z-40 bg-cream-50/95 backdrop-blur-md border-b border-amber-200/70">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between gap-3 py-2.5">
+        <a href="index.html" class="flex items-center gap-2 sm:gap-2.5 min-w-0 group">
+          <div class="w-9 h-9 sm:w-10 sm:h-10 rounded-2xl bg-gradient-to-br from-amberbrand-500 to-amberbrand-600 text-white flex items-center justify-center shadow-md shadow-amberbrand-500/25 group-hover:scale-105 transition">
+            <i class="fa-solid fa-paw text-lg"></i>
+          </div>
+          <div>
+            <span class="block font-black text-sm sm:text-lg tracking-tight text-pine-800 leading-none">PawHome <span class="text-amberbrand-500">浪愛歸途</span></span>
+            <span class="hidden sm:block text-[10px] font-bold tracking-wider text-stone-500 mt-0.5">× 興大浪浪共好網・52 狗 + 10 貓</span>
+          </div>
+        </a>
+        <div class="flex items-center gap-1 sm:gap-2 shrink-0">
+          <button type="button" onclick="headerAction('compare')" class="flex items-center gap-1.5 px-2 sm:px-3 py-2 rounded-xl bg-white border border-amber-200 text-stone-700 hover:border-amberbrand-500 transition text-xs sm:text-sm font-bold" title="比較清單">
+            <i class="fa-solid fa-scale-balanced text-pine-600"></i><span class="hidden sm:inline">比較</span>
+            <span id="compare-badge" class="min-w-[20px] h-5 px-1 rounded-full bg-pine-600 text-white text-[11px] font-extrabold flex items-center justify-center">0</span>
+          </button>
+          <button type="button" onclick="headerAction('fav')" class="flex items-center gap-1.5 px-2 sm:px-3 py-2 rounded-xl bg-white border border-amber-200 text-stone-700 hover:border-rose-400 transition text-xs sm:text-sm font-bold" title="收藏清單">
+            <i class="fa-solid fa-heart text-rose-500"></i><span class="hidden sm:inline">收藏</span>
+            <span id="fav-badge" class="min-w-[20px] h-5 px-1 rounded-full bg-rose-500 text-white text-[11px] font-extrabold flex items-center justify-center">0</span>
+          </button>
+          <button type="button" onclick="headerAction('bookings')" class="flex items-center gap-1.5 px-2 sm:px-3 py-2 rounded-xl bg-pine-700 text-white hover:bg-pine-800 shadow-sm transition text-xs sm:text-sm font-bold" title="預約紀錄">
+            <i class="fa-regular fa-calendar-check"></i><span class="hidden sm:inline">預約</span>
+            <span id="booking-badge" class="min-w-[20px] h-5 px-1 rounded-full bg-amberbrand-500 text-white text-[11px] font-extrabold flex items-center justify-center">0</span>
+          </button>
+        </div>
+      </div>
+      <nav aria-label="主要功能導覽" class="flex gap-1.5 overflow-x-auto pb-2.5 -mx-1 px-1">
+        <a href="index.html" class="shrink-0 inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs sm:text-sm font-bold transition text-stone-700 hover:bg-amber-100"><i class="fa-solid fa-house text-[0.85em] opacity-80"></i>首頁與願景</a><a href="adopt.html" class="shrink-0 inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs sm:text-sm font-bold transition text-stone-700 hover:bg-amber-100"><i class="fa-solid fa-paw text-[0.85em] opacity-80"></i>適性配對與認養</a><a href="map.html" class="shrink-0 inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs sm:text-sm font-bold transition text-stone-700 hover:bg-amber-100"><i class="fa-solid fa-map-location-dot text-[0.85em] opacity-80"></i>GIS 通報地圖</a><a href="sop.html" class="shrink-0 inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs sm:text-sm font-bold transition text-stone-700 hover:bg-amber-100"><i class="fa-solid fa-clipboard-check text-[0.85em] opacity-80"></i>申辦 SOP 與檢核</a><a href="data.html" class="shrink-0 inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs sm:text-sm font-bold transition text-stone-700 hover:bg-amber-100"><i class="fa-solid fa-chart-line text-[0.85em] opacity-80"></i>數據與志工排班</a><a href="quiz.html" class="shrink-0 inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs sm:text-sm font-bold transition text-stone-700 hover:bg-amber-100"><i class="fa-solid fa-graduation-cap text-[0.85em] opacity-80"></i>生命教育測驗</a><a href="poster.html" class="shrink-0 inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs sm:text-sm font-bold transition text-stone-700 hover:bg-amber-100"><i class="fa-solid fa-image text-[0.85em] opacity-80"></i>海報與影片</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="flex-1 max-w-7xl w-full mx-auto px-4 py-6">
+
+    <section class="space-y-6">
+      <div class="space-y-1">
+        <span class="inline-block text-xs font-extrabold px-3 py-1 rounded-full bg-amber-100 text-amberbrand-600">展示影片・約 2 分 20 秒</span>
+        <h1 class="text-2xl sm:text-3xl font-black text-pine-800">PawHome 浪愛歸途 × 興大浪浪共好網｜網站功能展示</h1>
+        <p class="text-sm text-stone-600">第一部分由導覽員介紹 7 個頁面的功能；第二部分以情境模擬的使用者「小晴」實際完成配對、預約與自我檢核。</p>
+      </div>
+      <div class="grid lg:grid-cols-12 gap-6 items-start">
+        <div class="lg:col-span-8 space-y-3">
+          <div class="rounded-2xl overflow-hidden bg-black shadow-xl border border-amber-200">
+            <video id="demo-video" class="w-full aspect-video block" controls preload="metadata" playsinline poster="media/pawhome-demo-poster.jpg">
+              <source src="media/pawhome-demo.mp4" type="video/mp4" />
+              你的瀏覽器不支援影片播放，請直接<a href="media/pawhome-demo.mp4">下載影片</a>。
+            </video>
+          </div>
+          <div class="flex flex-wrap gap-2 text-xs">
+            <a href="index.html" class="px-4 py-2 rounded-xl bg-pine-700 hover:bg-pine-800 text-white font-bold">前往網站首頁</a>
+            <a href="adopt.html#quiz-section" class="px-4 py-2 rounded-xl bg-amberbrand-500 hover:bg-amberbrand-600 text-white font-bold">自己試試 9 題適性測驗</a>
+            <a href="media/pawhome-demo.mp4" download class="px-4 py-2 rounded-xl bg-white border border-stone-200 hover:border-amberbrand-500 text-stone-700 font-bold">下載影片 (MP4)</a>
+          </div>
+          <p class="text-[11px] text-stone-400 leading-relaxed">影片為實際操作本網站錄製；旁白為中文合成語音，背景音樂為本組以程式自行合成的原創配樂。「小晴」與見證內容為情境模擬，非真實個案。</p>
+        </div>
+        <aside class="lg:col-span-4 bg-white rounded-2xl border border-amber-200 p-3 shadow-sm">
+          <p class="px-3 pt-1 pb-2 text-xs font-black text-stone-500">章節（點一下跳轉）</p>
+          <button type="button" data-t="0" class="chap w-full text-left flex items-center gap-3 px-3 py-2 rounded-xl hover:bg-amber-50 transition">
+            <span class="font-mono text-xs font-bold text-amberbrand-600 w-12 shrink-0">0:00</span>
+            <span class="text-sm font-bold text-pine-800">導覽：首頁</span>
+          </button>
+          <button type="button" data-t="20.1" class="chap w-full text-left flex items-center gap-3 px-3 py-2 rounded-xl hover:bg-amber-50 transition">
+            <span class="font-mono text-xs font-bold text-amberbrand-600 w-12 shrink-0">0:20</span>
+            <span class="text-sm font-bold text-pine-800">導覽：適性配對與認養</span>
+          </button>
+          <button type="button" data-t="47.0" class="chap w-full text-left flex items-center gap-3 px-3 py-2 rounded-xl hover:bg-amber-50 transition">
+            <span class="font-mono text-xs font-bold text-amberbrand-600 w-12 shrink-0">0:47</span>
+            <span class="text-sm font-bold text-pine-800">導覽：GIS 地圖</span>
+          </button>
+          <button type="button" data-t="52.5" class="chap w-full text-left flex items-center gap-3 px-3 py-2 rounded-xl hover:bg-amber-50 transition">
+            <span class="font-mono text-xs font-bold text-amberbrand-600 w-12 shrink-0">0:52</span>
+            <span class="text-sm font-bold text-pine-800">導覽：SOP 與檢核</span>
+          </button>
+          <button type="button" data-t="62.6" class="chap w-full text-left flex items-center gap-3 px-3 py-2 rounded-xl hover:bg-amber-50 transition">
+            <span class="font-mono text-xs font-bold text-amberbrand-600 w-12 shrink-0">1:02</span>
+            <span class="text-sm font-bold text-pine-800">導覽：數據與排班</span>
+          </button>
+          <button type="button" data-t="69.7" class="chap w-full text-left flex items-center gap-3 px-3 py-2 rounded-xl hover:bg-amber-50 transition">
+            <span class="font-mono text-xs font-bold text-amberbrand-600 w-12 shrink-0">1:09</span>
+            <span class="text-sm font-bold text-pine-800">導覽：生命教育測驗</span>
+          </button>
+          <button type="button" data-t="73.8" class="chap w-full text-left flex items-center gap-3 px-3 py-2 rounded-xl hover:bg-amber-50 transition">
+            <span class="font-mono text-xs font-bold text-amberbrand-600 w-12 shrink-0">1:13</span>
+            <span class="text-sm font-bold text-pine-800">導覽：海報與影片</span>
+          </button>
+          <button type="button" data-t="80.0" class="chap w-full text-left flex items-center gap-3 px-3 py-2 rounded-xl hover:bg-amber-50 transition">
+            <span class="font-mono text-xs font-bold text-amberbrand-600 w-12 shrink-0">1:20</span>
+            <span class="text-sm font-bold text-rose-600">小晴：開始配對</span>
+          </button>
+          <button type="button" data-t="107.4" class="chap w-full text-left flex items-center gap-3 px-3 py-2 rounded-xl hover:bg-amber-50 transition">
+            <span class="font-mono text-xs font-bold text-amberbrand-600 w-12 shrink-0">1:47</span>
+            <span class="text-sm font-bold text-rose-600">小晴：看毛孩檔案</span>
+          </button>
+          <button type="button" data-t="116.3" class="chap w-full text-left flex items-center gap-3 px-3 py-2 rounded-xl hover:bg-amber-50 transition">
+            <span class="font-mono text-xs font-bold text-amberbrand-600 w-12 shrink-0">1:56</span>
+            <span class="text-sm font-bold text-rose-600">小晴：預約見面</span>
+          </button>
+          <button type="button" data-t="130.8" class="chap w-full text-left flex items-center gap-3 px-3 py-2 rounded-xl hover:bg-amber-50 transition">
+            <span class="font-mono text-xs font-bold text-amberbrand-600 w-12 shrink-0">2:10</span>
+            <span class="text-sm font-bold text-rose-600">小晴：完成自我檢核</span>
+          </button>
+        </aside>
+      </div>
+    </section>
+  </main>
+
+  <footer class="bg-stone-900 text-stone-400 py-10 px-4 text-xs sm:text-sm mt-auto">
+    <div class="max-w-7xl mx-auto grid md:grid-cols-2 gap-6">
+      <div class="space-y-1.5">
+        <p class="font-extrabold text-white text-base">🐾 PawHome 浪愛歸途 × 興大浪浪共好網</p>
+        <p>流浪動物安置認養到社區永續發展平台・期末成果（FinalRep0253115AGrp3）</p>
+        <p>實踐場域：國立中興大學（浪浪樂活醫療室／懷生社）× 臺中市南區周邊社區（頂橋仔頭／綠川水岸／學府商圈）</p>
+      </div>
+      <div class="space-y-1.5 md:text-right">
+        <p>以領養代替購買・誠實面對每隻毛孩的過去與需求，給牠們一個不離不棄的家。</p>
+        <p><a href="demo.html" class="inline-flex items-center gap-1.5 font-bold text-amber-300 hover:text-amber-200"><i class="fa-solid fa-circle-play"></i> 觀看網站功能展示影片（2 分 20 秒）</a></p>
+        <p class="text-stone-500 text-xs">本網站為課程專題模擬平台，毛孩檔案、預約與留言僅存在你的瀏覽器中，不會傳送到任何伺服器。</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/common.js"></script>
+  <script>
+    const v = document.getElementById('demo-video');
+    document.querySelectorAll('.chap').forEach(b => b.addEventListener('click', () => {
+      v.currentTime = Number(b.dataset.t); v.play();
+    }));
+    v.addEventListener('timeupdate', () => {
+      let cur = null;
+      document.querySelectorAll('.chap').forEach(b => { if (Number(b.dataset.t) <= v.currentTime + 0.2) cur = b; });
+      document.querySelectorAll('.chap').forEach(b => b.classList.toggle('bg-amber-100', b === cur));
+    });
+  </script>
+</body>
+</html>
